@@ -6,9 +6,7 @@ import java.util.List;
 /**
  * NIVEL 4 · El mismo parking con un MONITOR hecho a mano: synchronized + wait() + notifyAll().
  *
- * >>> TAREA · TODO 4 <<<
- * Completa los TODO 4a a 4c siguiendo el apartado 6 de la guía. NO uses semáforos en este nivel.
- * El panel luminoso ya está hecho: úsalo para ver los estados de los coches.
+ * Sin semáforos: solo synchronized + wait() + notifyAll().
  *
  * Hace lo mismo que el semáforo del nivel 3 (los coches esperan a que haya plaza),
  * pero programado por nosotros. Así se ve qué hace un semáforo «por dentro».
@@ -36,26 +34,28 @@ public class Nivel4Monitor {
         }
 
         /** Espera hasta que haya una plaza libre y la ocupa. Devuelve las plazas que quedan. */
-        int entrar() throws InterruptedException {
-            // TODO 4a: mientras no haya plazas libres, el coche espera.
-            //          Antes de cada espera escribe: Util.log("espera: parking lleno");
+        synchronized int entrar() throws InterruptedException {
+            while (libres == 0) {                       // ¡while, nunca if! Al despertar hay que volver a comprobar
+                Util.log("espera: parking lleno");
+                wait();                                 // suelta el cerrojo y duerme (WAITING)
+            }
             libres--;
             maxDentro = Math.max(maxDentro, capacidad - libres);
             return libres;
         }
 
         /** Libera la plaza, cobra y avisa a los que esperan. Devuelve las plazas libres. */
-        int salir(int euros) {
+        synchronized int salir(int euros) {
             recaudado += euros;
             libres++;
-            // TODO 4b: avisa a los coches que esperan plaza
+            notifyAll();                                // despierta a TODOS los que esperan en este objeto
             return libres;
         }
 
-        // TODO 4c: un monitor protege TODO su estado. Revisa todos los métodos de esta clase.
-        int getLibres() { return libres; }
-        int getMaxDentro() { return maxDentro; }
-        int getRecaudado() { return recaudado; }
+        // Un monitor protege TODO su estado: también los getters son synchronized
+        synchronized int getLibres() { return libres; }
+        synchronized int getMaxDentro() { return maxDentro; }
+        synchronized int getRecaudado() { return recaudado; }
     }
 
     public static void main(String[] args) throws InterruptedException {
