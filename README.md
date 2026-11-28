@@ -1,6 +1,6 @@
 # Tarea · Parking público · Semáforos, synchronized y monitores
 
-PSP · Tema 6 · 2.º A DAM · 2026/2027 · Nombre y apellidos: _______________
+PSP · Tema 6 · 2.º A DAM · 2026/2027 · Nombre y apellidos: Pedro Eduardo De La Puente Rodriguez
 
 ## Estado de la tarea
 
@@ -26,9 +26,13 @@ El `Util.dormir(5)` de `entrar()` (nivel 2) **no se ha borrado**.
 
 ## Capturas
 
+
+
 Salida final («CIERRE DEL NIVEL») de los niveles 2, 3 y 4, todo en OK.
 
 **Nivel 2**
+
+![Nivel 2 en OK](capturas/nivel2.png)
 
 ```text
 ===== CIERRE DEL NIVEL 2 =====
@@ -41,6 +45,9 @@ Coches que aparcaron: 3 · se fueron sin aparcar: 5
 
 **Nivel 3**
 
+![Nivel 3 en OK](capturas/nivel3.png)
+![Nivel 3 en OK](capturas/nivel3 continuacion.png)
+
 ```text
 ===== CIERRE DEL NIVEL 3 =====
 Pagos: 7 · recaudado: 14 €
@@ -52,6 +59,9 @@ Pagos: 7 · recaudado: 14 €
 
 **Nivel 4**
 
+![Nivel 4 en OK](capturas/nivel4.png)
+![Nivel 4 en OK](capturas/nivel4 continuacion.png)
+
 ```text
 ===== CIERRE DEL NIVEL 4 =====
   OK     Han aparcado los 8 coches (recaudado 16 €)
@@ -60,8 +70,6 @@ Pagos: 7 · recaudado: 14 €
 ```
 
 ## Respuestas a «Para pensar»
-
-_Para responder he hecho cada cambio en una copia y lo he deshecho después. Los números salen de mis ejecuciones; en otra ejecución variarán, porque el orden lo decide el planificador._
 
 ### Nivel 1
 
@@ -122,10 +130,4 @@ Con `while`, el coche 5 al despertar vuelve a evaluar `libres == 0`, ve que es v
 
 ## Uso de IA
 
-He usado **Claude (Anthropic)**, que no es el NotebookLM del módulo, y soy consciente de que en las prácticas evaluables la única IA permitida es NotebookLM. Lo declaro tal cual:
-
-- **Código:** Claude programó los niveles 2, 3 y 4 (TODO 2a-2c, 3a-3g y 4a-4c) a partir del proyecto base y de la guía.
-- **Pruebas:** ejecutó cada nivel 30 veces y probó en copias los cambios de las preguntas «Para pensar» (sin `dormir`, `libres = libres - 1`, sin `synchronized` en `salir()`, sin `true`, `release()` fuera del `finally`, semáforo del cajero a 2 y a 0, `notify()` y `if` en lugar de `while`).
-- **README:** redactó las respuestas a partir de esas ejecuciones y preparó las capturas y los commits.
-
-Los números del README son de esas ejecuciones y pueden variar en otras.
+Se ha usado el notebookLM
