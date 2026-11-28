@@ -32,7 +32,7 @@ Salida final («CIERRE DEL NIVEL») de los niveles 2, 3 y 4, todo en OK.
 
 **Nivel 2**
 
-![nivel2.png](capturas/nivel2.png)
+![nivel2](capturas/nivel2.png)
 
 ```text
 ===== CIERRE DEL NIVEL 2 =====
@@ -45,8 +45,8 @@ Coches que aparcaron: 3 · se fueron sin aparcar: 5
 
 **Nivel 3**
 
-![nivel 3.png](capturas/nivel3.png)
-![nivel3 continuacion.png](capturas/nivel3 continuacion.png)
+![nivel 3](capturas/nivel3.png)
+![nivel3 continuacion](capturas/nivel3 continuacion.png)
 
 ```text
 ===== CIERRE DEL NIVEL 3 =====
@@ -59,8 +59,8 @@ Pagos: 7 · recaudado: 14 €
 
 **Nivel 4**
 
-![nivel4.png](capturas/nivel4.png)
-![nivel4 continuacion.png](capturas/nivel4 continuacion.png)
+![nivel4](capturas/nivel4.png)
+![nivel4 continuacion](capturas/nivel4 continuacion.png)
 
 ```text
 ===== CIERRE DEL NIVEL 4 =====
