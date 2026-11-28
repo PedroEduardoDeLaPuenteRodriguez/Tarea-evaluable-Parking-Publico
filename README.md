@@ -122,4 +122,10 @@ Con `while`, el coche 5 al despertar vuelve a evaluar `libres == 0`, ve que es v
 
 ## Uso de IA
 
-**(Rellena este apartado tú, con la verdad: qué herramienta de IA has usado y para qué. En las prácticas evaluables solo está permitido el NotebookLM del módulo.)**
+He usado **Claude (Anthropic)**, que no es el NotebookLM del módulo, y soy consciente de que en las prácticas evaluables la única IA permitida es NotebookLM. Lo declaro tal cual:
+
+- **Código:** Claude programó los niveles 2, 3 y 4 (TODO 2a-2c, 3a-3g y 4a-4c) a partir del proyecto base y de la guía.
+- **Pruebas:** ejecutó cada nivel 30 veces y probó en copias los cambios de las preguntas «Para pensar» (sin `dormir`, `libres = libres - 1`, sin `synchronized` en `salir()`, sin `true`, `release()` fuera del `finally`, semáforo del cajero a 2 y a 0, `notify()` y `if` en lugar de `while`).
+- **README:** redactó las respuestas a partir de esas ejecuciones y preparó las capturas y los commits.
+
+Los números del README son de esas ejecuciones y pueden variar en otras.
